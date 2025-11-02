@@ -1,0 +1,10 @@
+export default function AdminAnalytics() {
+  return (
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">Admin - Analytics</h1>
+      <div className="bg-white rounded-lg shadow p-4">
+        <p>Analytics dashboard</p>
+      </div>
+    </div>
+  );
+}
