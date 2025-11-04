@@ -3,9 +3,11 @@
  */
 
 import { Link } from "react-router";
+import { AuthGuard } from "~/components/AuthGuard";
+
 // Inline types
 
-export async function loader({ request }: { request: Request }) {
+export async function loader() {
   // Simulate admin data fetch
   await new Promise(resolve => setTimeout(resolve, 100));
   
@@ -28,6 +30,7 @@ export default function AdminDashboard({ loaderData }: { loaderData: any }) {
   const { stats, recentActivity } = loaderData;
 
   return (
+    <AuthGuard requireRole="admin">
     <div className="min-h-screen bg-gray-50">
       {/* Admin Header */}
       <div className="bg-white shadow-sm border-b">
@@ -182,5 +185,6 @@ export default function AdminDashboard({ loaderData }: { loaderData: any }) {
         </div>
       </div>
     </div>
+    </AuthGuard>
   );
 }
